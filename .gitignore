@@ -46,3 +46,4 @@ __pycache__/
 *.rom
 *.ROM
 !releases/*.rom
+/rbf_archive
