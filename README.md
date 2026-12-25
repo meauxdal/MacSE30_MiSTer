@@ -83,8 +83,10 @@ folder:
 |---|---|---|
 | `boot0.rom` | the 256 KB SE/30 ROM (checksum `$97221136`) | SE/30, IIcx |
 | `boot0.rom` | the 512 KB Macintosh IIci ROM (checksum `$368CADFE`) | IIci |
+| `boot0.rom` | the 512 KB Macintosh IIsi ROM (checksum `$36B7FB6C`) | IIsi |
 | `boot1.rom` | the 8 KB video declaration ROM | SE/30 |
-| `boot2.rom` | the 1 KB ADB transceiver firmware (342S0440-B); without it the keyboard and mouse do not work | all three |
+| `boot2.rom` | the 1 KB ADB transceiver firmware (342S0440-B); without it the keyboard and mouse do not work | SE/30, IIcx, IIci |
+| `boot2.rom` | the 4352-byte Egret firmware (344S0100, or the later 341S0851); without it the Mac does not start | IIsi |
 | `boot3.rom` | the 4 KB declaration ROM of the Macintosh II Video Card (342-0008-A) | IIcx |
 
 The IIci's `boot0.rom` is a different ROM from the SE/30's: keep each in its own core's folder.
@@ -194,6 +196,14 @@ floppy controller run faster too, for software that does not depend on timing.
 
 **Cache card** fits Apple's RAM cache card (32 KB, or a 128 KB card) or leaves the slot empty.
 
+## Macintosh IIsi
+
+New, and so far run only in simulation. The IIsi is the IIci's board at 20 MHz, with Apple's Egret microcontroller in place of the ADB transceiver and the clock chip. `MacIIsi.qpf` builds it from the IIci's files with `MACIISI` set. Egret runs Apple's own firmware on a 68HC05: it holds the keyboard and mouse, the clock, the PRAM and the power, and starts the 68030.
+
+**Memory** is 1 MB on the board plus the SIMMs, as on the real machine: 5 or 2 MB on any module, 17 or 1 MB as well on a 64 MB module or larger. The built-in video uses the 1 MB on the board, so programs loaded there run slower than in the SIMMs, as on a real IIsi.
+
+The 68882 of Apple's adapter card is always fitted. There is no cache card. The sound input is not included.
+
 ## Power
 
 On the IIcx and IIci, Shut Down turns the Mac off, leaving a dark screen. The OSD's reset turns it on
@@ -208,9 +218,7 @@ chime to start System 7 with extensions off.
 
 ## Building
 
-Quartus Prime 17.0.2 Lite: open `MacSE30.qpf`, `MacIIcx.qpf` or `MacIIci.qpf` and compile.
-The 68882 microcode in `rtl/fpu/ucode` is built from `tools/fpu_ucode/ucode` with
-`tools/fpu_ucode/asm.py`.
+Quartus Prime 17.0.2 Lite: open `MacSE30.qpf`, `MacIIcx.qpf`, `MacIIci.qpf` or `MacIIsi.qpf` and compile. The 68882 microcode in `rtl/fpu/ucode` is built from `tools/fpu_ucode/ucode` with `tools/fpu_ucode/asm.py`.
 
 ## Credits
 
@@ -221,6 +229,7 @@ The 68882 microcode in `rtl/fpu/ucode` is built from `tools/fpu_ucode/ucode` wit
 - **Dani Sarfati**: the [MacLC](https://github.com/MiSTer-devel/MacLC_MiSTer) and
   [MacIIvi](https://github.com/danifunker/MacIIvi_MiSTer) cores, the source of several peripheral
   modules and the PMMU's route to the Macintosh
+- **Ulrich Riedel**: the 68HC05 core that runs the IIsi's Egret
 - **Meauxdal**: MOOF floppy images, and the OSD menu's layout (from the LC 475 core)
 - **Steve Chamberlin**: [Plus Too](http://www.bigmessowires.com/plus-too/), where the MacPlus core began
 - **Bolle**: the reproduction of the SE/30's video PALs and the `macse30mlb` schematic redraw,
