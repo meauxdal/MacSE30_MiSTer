@@ -218,7 +218,7 @@ chime to start System 7 with extensions off.
 
 ## Building
 
-Quartus Prime 17.0.2 Lite: open `MacSE30.qpf`, `MacIIcx.qpf`, `MacIIci.qpf` or `MacIIsi.qpf` and compile. The 68882 microcode in `rtl/fpu/ucode` is built from `tools/fpu_ucode/ucode` with `tools/fpu_ucode/asm.py`.
+Quartus Prime 17.0.2 Lite: open `MacSE30.qpf`, `MacIIcx.qpf`, `MacIIci.qpf` or `MacIIsi.qpf` and compile. The 68882 microcode in `rtl/fpu/ucode` is built from `tools/fpu_ucode/ucode` with `tools/fpu_ucode/asm.py`. `sim/iisi/run.sh` runs the IIsi in Verilator, for comparison with MAME's.
 
 ## Credits
 
